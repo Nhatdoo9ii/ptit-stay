@@ -193,14 +193,14 @@ export default function App() {
           currentUser ? (
             <ExpenseLedger />
           ) : (
-            <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs my-8">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+            <div className="mx-auto max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center shadow-xs my-8">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400">
                 <Receipt className="h-6 w-6" />
               </div>
-              <h2 className="text-lg font-bold text-slate-900 mb-1">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">
                 Vui lòng đăng nhập để xem Sổ thu chi
               </h2>
-              <p className="text-sm text-slate-500 mb-5">
+              <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
                 Chỉ thành viên sinh viên PTIT đã đăng nhập mới có thể xem và quản lý hóa đơn phòng trọ.
               </p>
               <button

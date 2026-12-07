@@ -51,20 +51,20 @@ export default function RoomCard({ room, onSelect }) {
         </p>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <span className="text-lg font-extrabold text-red-600">
+          <span className="text-lg font-extrabold text-red-600 dark:text-red-400">
             {(room.price / 1000000).toFixed(2).replace(/\.00$/, '')} tr
           </span>
-          <span className="text-xs text-slate-500">/tháng</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400">/tháng</span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 dark:bg-amber-950/50 dark:text-amber-400 px-2 py-1 rounded-md">
             <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
             {avgRating} ({room.reviews?.length || 0})
           </span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
             <Phone className="w-3.5 h-3.5" />
             Chi tiết
           </span>

@@ -92,13 +92,13 @@ export default function ExpenseLedger() {
   return (
     <div className="space-y-6">
       {/* Header & Room Code selector */}
-      <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Receipt className="w-5 h-5 text-red-600" />
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <Receipt className="w-5 h-5 text-red-600 dark:text-red-500" />
             Sổ thu chi phòng trọ minh bạch
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Chia tiền điện, nước, internet tự động — không còn tranh cãi cuối tháng.
           </p>
         </div>
@@ -115,11 +115,11 @@ export default function ExpenseLedger() {
             value={roomCode}
             onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
             placeholder="Mã phòng (VD: P302-AOSEN)"
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold uppercase w-44 focus:border-red-500 focus:outline-none"
+            className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm font-semibold uppercase w-44 focus:border-red-500 focus:outline-none"
           />
           <button
             type="submit"
-            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            className="rounded-xl bg-slate-900 dark:bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 dark:hover:bg-red-700"
           >
             Xem sổ
           </button>
@@ -128,7 +128,7 @@ export default function ExpenseLedger() {
 
       {/* Quick room code chips */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-slate-500 font-medium">Phòng mẫu:</span>
+        <span className="text-slate-500 dark:text-slate-400 font-medium">Phòng mẫu:</span>
         {['P302-AOSEN', 'P205-MOLAO', 'P401-VANQUAN'].map((code) => (
           <button
             key={code}
@@ -140,7 +140,7 @@ export default function ExpenseLedger() {
             className={`rounded-lg px-2.5 py-1 font-semibold transition-colors ${
               roomCode === code
                 ? 'bg-red-600 text-white'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
             {code}
@@ -153,32 +153,32 @@ export default function ExpenseLedger() {
         {/* Add new bill */}
         <form
           onSubmit={handleAddExpense}
-          className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs space-y-3 h-fit"
+          className="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 h-fit"
         >
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <Plus className="w-4 h-4 text-red-600" />
+          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+            <Plus className="w-4 h-4 text-red-600 dark:text-red-500" />
             Thêm hóa đơn mới
           </h3>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Khoản chi *</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Khoản chi *</label>
             <input
               type="text"
               required
               placeholder="VD: Tiền điện tháng 12"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 px-3 py-2 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Loại</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Loại</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-2.5 py-2 text-sm"
               >
                 <option value="dien">Tiền điện</option>
                 <option value="nuoc">Tiền nước</option>
@@ -188,31 +188,31 @@ export default function ExpenseLedger() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Tổng tiền (đ) *</label>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Tổng tiền (đ) *</label>
               <input
                 type="number"
                 required
                 placeholder="900000"
                 value={totalAmount}
                 onChange={(e) => setTotalAmount(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 px-3 py-2 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Người đã trả trước</label>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Người đã trả trước</label>
             <input
               type="text"
               required
               value={paidBy}
               onChange={(e) => setPaidBy(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
               Thành viên chia tiền (cách nhau dấu phẩy)
             </label>
             <input
@@ -220,7 +220,7 @@ export default function ExpenseLedger() {
               required
               value={participantsText}
               onChange={(e) => setParticipantsText(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
             />
           </div>
 
@@ -250,9 +250,9 @@ export default function ExpenseLedger() {
           </div>
 
           {loading ? (
-            <p className="text-center text-sm text-slate-500 py-8">Đang tải sổ thu chi...</p>
+            <p className="text-center text-sm text-slate-500 dark:text-slate-400 py-8">Đang tải sổ thu chi...</p>
           ) : expenses.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
               Chưa có hóa đơn nào cho mã phòng <strong>{roomCode}</strong>. Hãy thêm hóa đơn đầu tiên bên trái!
             </div>
           ) : (
@@ -265,7 +265,7 @@ export default function ExpenseLedger() {
                 return (
                   <div
                     key={exp._id}
-                    className="rounded-2xl bg-white p-4 border border-slate-200 shadow-2xs"
+                    className="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-2xs"
                   >
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
@@ -273,10 +273,10 @@ export default function ExpenseLedger() {
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-slate-900 text-sm">{exp.title}</h4>
-                          <p className="text-xs text-slate-500">
-                            <strong className="text-slate-700">{exp.paidBy}</strong> đã trả trước • Chia đều{' '}
-                            <strong className="text-red-600">
+                          <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{exp.title}</h4>
+                          <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <strong className="text-slate-700 dark:text-slate-200">{exp.paidBy}</strong> đã trả trước • Chia đều{' '}
+                            <strong className="text-red-600 dark:text-red-400">
                               {perPerson.toLocaleString('vi-VN')} đ/người
                             </strong>
                           </p>
@@ -284,7 +284,7 @@ export default function ExpenseLedger() {
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="font-extrabold text-slate-900 text-sm">
+                        <span className="font-extrabold text-slate-900 dark:text-slate-100 text-sm">
                           {exp.totalAmount.toLocaleString('vi-VN')} đ
                         </span>
                         <button
@@ -297,7 +297,7 @@ export default function ExpenseLedger() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                       {exp.participants.map((member) => {
                         const isSettled = exp.settledBy?.includes(member);
                         return (
@@ -306,8 +306,8 @@ export default function ExpenseLedger() {
                             onClick={() => toggleSettle(exp._id, member)}
                             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                               isSettled
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200'
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
+                                : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700'
                             }`}
                           >
                             {isSettled ? (

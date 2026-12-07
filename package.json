@@ -1,0 +1,17 @@
+{
+  "name": "ptit-stay-mern",
+  "version": "1.0.0",
+  "description": "PTIT Stay - Nền tảng tìm trọ uy tín, ghép phòng & sổ thu chi minh bạch cho sinh viên PTIT Hà Đông",
+  "scripts": {
+    "dev:api": "node api/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "install-all": "npm install && npm --prefix client install"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

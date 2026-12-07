@@ -10,7 +10,7 @@ export default function RoomCard({ room, onSelect }) {
   return (
     <div
       onClick={() => onSelect(room)}
-      className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md flex flex-col justify-between"
+      className="group cursor-pointer rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-300 dark:hover:border-red-700 hover:shadow-md flex flex-col justify-between"
     >
       <div>
         <div className="flex items-start justify-between gap-2 mb-3">
@@ -33,20 +33,20 @@ export default function RoomCard({ room, onSelect }) {
           )}
         </div>
 
-        <h3 className="text-base font-bold text-slate-900 group-hover:text-red-700 line-clamp-2 mb-2">
+        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-red-700 dark:group-hover:text-red-400 line-clamp-2 mb-2">
           {room.title}
         </h3>
 
-        <div className="flex items-center gap-1.5 text-sm text-slate-600 mb-1.5">
+        <div className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300 mb-1.5">
           <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
           <span className="truncate">{room.address}</span>
         </div>
 
-        <p className="text-xs text-slate-500 mb-3">
-          Khu vực: <strong className="text-slate-700">{room.area}</strong> • Cách PTIT: {room.distanceToPTIT}
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+          Khu vực: <strong className="text-slate-700 dark:text-slate-200">{room.area}</strong> • Cách PTIT: {room.distanceToPTIT}
         </p>
 
-        <p className="text-xs text-slate-600 bg-slate-50 rounded-lg p-2.5 mb-4 line-clamp-2">
+        <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 rounded-lg p-2.5 mb-4 line-clamp-2">
           {room.utilities}
         </p>
       </div>

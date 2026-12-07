@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Home, Users, Receipt, Search, Plus, GraduationCap, LogIn, LogOut } from 'lucide-react';
+import { Home, Users, Receipt, Search, Plus, GraduationCap, LogIn, LogOut, Sun, Moon } from 'lucide-react';
 import RoomCard from './components/RoomCard';
 import RoomModal from './components/RoomModal';
 import AddRoomModal from './components/AddRoomModal';
@@ -21,6 +21,12 @@ export default function App() {
     const saved = localStorage.getItem('ptit_user');
     return saved ? JSON.parse(saved) : null;
   });
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('ptit_theme') === 'dark');
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem('ptit_theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   const handleAuthSuccess = (user) => {
     setCurrentUser(user);
@@ -74,9 +80,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 dark:border-slate-800 dark:bg-slate-900/90 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -91,10 +97,10 @@ export default function App() {
               <GraduationCap className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-                PTIT <span className="text-red-600">Stay</span>
+              <h1 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+                PTIT <span className="text-red-600 dark:text-red-500">Stay</span>
               </h1>
-              <p className="text-[11px] font-medium text-slate-500">
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 Tìm trọ uy tín & Sổ thu chi sinh viên Hà Đông
               </p>
             </div>
@@ -137,6 +143,15 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDarkMode((prev) => !prev)}
+              title={darkMode ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+              className="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-400 dark:hover:bg-slate-700"
+            >
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
             <button
               onClick={() => (currentUser ? setIsAddOpen(true) : setIsAuthOpen(true))}
               className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-700"
@@ -255,7 +270,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
         PTIT Stay Prototype • Giải pháp hỗ trợ tân sinh viên PTIT Hà Đông tìm trọ & quản lý chi phí minh bạch
       </footer>
 

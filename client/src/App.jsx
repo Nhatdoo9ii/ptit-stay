@@ -106,13 +106,13 @@ export default function App() {
             </div>
           </button>
 
-          <nav className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1">
+          <nav className="flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
             <button
               onClick={() => setActiveTab('phong_tro')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all ${
                 activeTab === 'phong_tro'
-                  ? 'bg-white text-red-600 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-red-600 shadow-2xs dark:bg-slate-900 dark:text-red-400'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
               }`}
             >
               <Home className="w-4 h-4" />
@@ -122,8 +122,8 @@ export default function App() {
               onClick={() => setActiveTab('o_ghep')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all ${
                 activeTab === 'o_ghep'
-                  ? 'bg-white text-red-600 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-red-600 shadow-2xs dark:bg-slate-900 dark:text-red-400'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
               }`}
             >
               <Users className="w-4 h-4" />
@@ -133,8 +133,8 @@ export default function App() {
               onClick={() => setActiveTab('so_thu_chi')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all ${
                 activeTab === 'so_thu_chi'
-                  ? 'bg-white text-red-600 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-red-600 shadow-2xs dark:bg-slate-900 dark:text-red-400'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
               }`}
             >
               <Receipt className="w-4 h-4" />
@@ -161,15 +161,15 @@ export default function App() {
             </button>
 
             {currentUser ? (
-              <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
+              <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 px-3 py-1.5">
                 <div className="text-right">
-                  <p className="text-xs font-bold text-slate-900 leading-tight">{currentUser.name}</p>
-                  <p className="text-[10px] font-medium text-red-600">{currentUser.studentId}</p>
+                  <p className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-tight">{currentUser.name}</p>
+                  <p className="text-[10px] font-medium text-red-600 dark:text-red-400">{currentUser.studentId}</p>
                 </div>
                 <button
                   onClick={handleLogout}
                   title="Đăng xuất"
-                  className="rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                  className="rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -177,7 +177,7 @@ export default function App() {
             ) : (
               <button
                 onClick={() => setIsAuthOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800 px-3.5 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
               >
                 <LogIn className="w-4 h-4" />
                 Đăng nhập
@@ -215,7 +215,7 @@ export default function App() {
         ) : (
           <div className="space-y-6">
             {/* Search & Filter Bar */}
-            <div className="rounded-2xl bg-white p-4 border border-slate-200 shadow-2xs flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
               <form onSubmit={handleSearchSubmit} className="flex flex-1 gap-2">
                 <div className="relative flex-1">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -224,12 +224,12 @@ export default function App() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Tìm theo tên đường, ngõ Ao Sen, Mộ Lao, giá..."
-                    className="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-red-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 pl-9 pr-3 py-2 text-sm focus:border-red-500 focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+                  className="rounded-xl bg-slate-900 dark:bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 dark:hover:bg-red-700"
                 >
                   Tìm
                 </button>
@@ -243,7 +243,7 @@ export default function App() {
                     className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                       area === a
                         ? 'bg-red-600 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                     }`}
                   >
                     {a === 'all' ? 'Tất cả Hà Đông' : a}
